@@ -1,0 +1,5 @@
+source-assets
+out
+.openai
+.dev-*.log
+.static-*.log

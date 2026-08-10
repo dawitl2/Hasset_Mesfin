@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram, Menu, X } from "lucide-react";
+import { Instagram, Mail, Menu, MessageCircle, Music2, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navItems, siteContent } from "../data/site";
+import { navItems, siteContent, socialLinks } from "../data/site";
+
+const socialIcons = { Instagram, TikTok: Music2, WhatsApp: MessageCircle, Email: Mail };
 
 export function Header({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const pathname = usePathname();
@@ -26,8 +28,12 @@ export function Header({ tone = "dark" }: { tone?: "dark" | "light" }) {
         {navItems.map((item) => <Link key={item.href} href={item.href} aria-current={active(item.href) ? "page" : undefined}>{item.label}</Link>)}
       </nav>
       <div className="header-actions">
-        <a className="header-social" href={siteContent.instagram} target="_blank" rel="noreferrer" aria-label="Hasset Mesfin on Instagram"><Instagram aria-hidden="true" /></a>
-        <Link className="header-book" href="/contact/">Book Hasset</Link>
+        <div className="header-socials" aria-label="Social media">
+          {socialLinks.map((social) => {
+            const Icon = socialIcons[social.label];
+            return social.url ? <a key={social.label} href={social.url} target="_blank" rel="noreferrer" aria-label={`Hasset Mesfin on ${social.label}`}><Icon aria-hidden="true" /></a> : <span key={social.label} className="social-pending" title={`${social.label} link coming soon`} aria-label={`${social.label} link coming soon`}><Icon aria-hidden="true" /></span>;
+          })}
+        </div>
         <button className="menu-toggle" type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}><Menu aria-hidden="true" /></button>
       </div>
       <div className={`mobile-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
@@ -35,11 +41,13 @@ export function Header({ tone = "dark" }: { tone?: "dark" | "light" }) {
           <span className="wordmark">{siteContent.monogram}</span>
           <button ref={closeButton} type="button" onClick={() => setOpen(false)} aria-label="Close menu"><X aria-hidden="true" /></button>
         </div>
-        <nav aria-label="Mobile navigation">
+        <nav aria-label="Menu navigation">
           {navItems.map((item, index) => <Link key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}><span>0{index + 1}</span>{item.label}</Link>)}
         </nav>
         <div className="mobile-menu__foot">
-          <a href={siteContent.instagram} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>Instagram <span>↗</span></a>
+          <div className="mobile-menu__socials">
+            {socialLinks.map((social) => social.url ? <a key={social.label} href={social.url} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>{social.label} <span>↗</span></a> : <span key={social.label}>{social.label} · soon</span>)}
+          </div>
           <p>{siteContent.location}</p>
         </div>
       </div>

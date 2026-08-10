@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, Instagram, Play } from "lucide-react";
+import { Play } from "lucide-react";
+import { CollectionGrid } from "./components/CollectionGrid";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
-import { PortfolioGallery } from "./components/PortfolioGallery";
 import { siteContent } from "./data/site";
 
 export const metadata: Metadata = { title: "Actress & Model" };
@@ -17,17 +17,14 @@ export default function Home() {
         <Image className="hero__background" src="/images/hero_background_image.webp" alt="" fill priority sizes="100vw" />
         <div className="hero__grain" aria-hidden="true" />
         <div className="hero__copy">
-          <p className="eyebrow hero__eyebrow">{siteContent.eyebrow}</p>
+          <p className="eyebrow hero__eyebrow"><span>Ethiopian.</span><span>Global.</span><span>Unapologetic.</span></p>
           <h1>Hasset<br />Mesfin</h1>
           <div className="hero__rule" />
           <h2>{siteContent.role}</h2>
           <p className="hero__intro">A storyteller in motion. Bringing depth, presence, and authenticity to every frame.</p>
           <div className="hero__buttons"><Link className="button button--gold" href="/portfolio/">View portfolio <span>→</span></Link><Link className="button button--outline" href="/contact/">Get in touch</Link></div>
         </div>
-        <div className="hero__name-vertical" aria-hidden="true">Presence / Purpose / Story</div>
         <Image className="hero__person" src="/images/hero_person_image_nobackground.webp" alt="Hasset Mesfin seated in a black leather jacket" width={1024} height={1536} priority />
-        <a className="hero__instagram" href={siteContent.instagram} target="_blank" rel="noreferrer" aria-label="Follow Hasset on Instagram"><Instagram aria-hidden="true" /><span>@hassetmesfin</span></a>
-        <a className="hero__scroll" href="#about-preview"><span>Scroll to discover</span><ArrowDown aria-hidden="true" /></a>
       </section>
 
       <section className="about-preview section" id="about-preview">
@@ -46,7 +43,7 @@ export default function Home() {
 
       <section className="selected-work section section--dark">
         <div className="shell section-heading"><div><p className="eyebrow">Selected work</p><h2 className="display-heading">A study in<br /><em>presence.</em></h2></div><p>Fashion, beauty, and movement—each frame is a chance to find a new language.</p></div>
-        <div className="shell"><PortfolioGallery compact /><div className="section-action"><Link className="button button--outline" href="/portfolio/">Explore full portfolio <span>→</span></Link></div></div>
+        <div className="shell"><CollectionGrid featured /><div className="section-action"><Link className="button button--outline" href="/portfolio/">Explore all collections <span>→</span></Link></div></div>
       </section>
 
       <section className="acting section">
