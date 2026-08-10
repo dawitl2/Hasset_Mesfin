@@ -3,3 +3,4 @@ out
 .openai
 .dev-*.log
 .static-*.log
+public/og.png
