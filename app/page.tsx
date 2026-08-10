@@ -7,7 +7,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { siteContent } from "./data/site";
 
-export const metadata: Metadata = { title: "Actress & Model" };
+export const metadata: Metadata = { title: "Hasset Mesfin — Ethiopian Actress & Model" };
 
 export default function Home() {
   return (
