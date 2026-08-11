@@ -38,6 +38,11 @@ export function HomeContent() {
       <div className="about-preview__copy"><p className="eyebrow">{home.aboutEyebrow}</p><Heading text={home.aboutHeading} /><p className="lead">{home.aboutLead}</p><p>{home.aboutCopy}</p><Link href="/about/" className="text-link">Discover my story <span>↗</span></Link><div className="signature" aria-hidden="true">{content.brand.name.split(" ")[0]}</div></div>
     </div></section>
 
+    <section className="model-profile section section--sand"><div className="shell">
+      <div className="model-profile__heading"><div><p className="eyebrow">{home.modelProfileEyebrow}</p><Heading text={home.modelProfileHeading} /></div><p>{home.modelProfileCopy}</p></div>
+      <div className="model-profile__grid">{home.modelProfileItems.map((item, index) => <article key={`${item.label}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><div><small>{item.label}</small><strong>{item.value}</strong></div></article>)}</div>
+    </div></section>
+
     <section className="selected-work section section--dark"><div className="shell section-heading"><div><p className="eyebrow">{home.portfolioEyebrow}</p><Heading text={home.portfolioHeading} /></div><p>{home.portfolioIntro}</p></div><div className="shell"><CollectionGrid featured /><div className="section-action"><Link className="button button--outline" href="/portfolio/">Explore all collections <span>→</span></Link></div></div></section>
 
     <section className="acting section"><div className="shell acting__grid">
