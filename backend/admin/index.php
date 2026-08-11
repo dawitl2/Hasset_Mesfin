@@ -17,9 +17,13 @@ if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
    $target=(string)($_POST['section']??'');$definitions=admin_fields($target);if(!$definitions)throw new RuntimeException('This content section is not editable.');$content=load_base_content();$posted=is_array($_POST['fields']??null)?$_POST['fields']:[];
    foreach($definitions as [$path,$label,$type,$help,$required]){
     if($type==='image')continue;$value=$type==='boolean'?(isset($_POST['booleans'][$path])):($posted[$path]??'');
-    if($type==='list')$value=array_values(array_filter(array_map('trim',preg_split('/\r?\n/',(string)$value)?:[]),static fn($item)=>$item!==''));
+    if($type==='repeater'){
+     $key=str_replace('.','__',$path);$repeater=is_array($_POST['repeaters'][$key]??null)?$_POST['repeaters'][$key]:[];$labels=is_array($repeater['label']??null)?$repeater['label']:[];$values=is_array($repeater['value']??null)?$repeater['value']:[];$value=[];
+     foreach($labels as $index=>$itemLabel){$itemLabel=normalize_text($itemLabel,100);$itemValue=normalize_text($values[$index]??'',180);if($itemLabel===''&&$itemValue==='')continue;if($itemLabel===''||$itemValue==='')throw new RuntimeException($label.' entries need both a label and a value.');$value[]=['label'=>$itemLabel,'value'=>$itemValue];}
+    }
+    elseif($type==='list')$value=array_values(array_filter(array_map('trim',preg_split('/\r?\n/',(string)$value)?:[]),static fn($item)=>$item!==''));
     elseif($type!=='boolean')$value=normalize_text($value,$type==='textarea'?10000:500);
-    if($required && (($type==='list'&&!$value)||($type!=='list'&&$value==='')))throw new RuntimeException($label.' is required.');
+    if($required && ((in_array($type,['list','repeater'],true)&&!$value)||(!in_array($type,['list','repeater'],true)&&$value==='')))throw new RuntimeException($label.' is required.');
     if($type==='url'&&!valid_url_or_empty((string)$value))throw new RuntimeException($label.' must be a valid URL or internal path.');
     if($type==='email'&&$value!==''&&!filter_var($value,FILTER_VALIDATE_EMAIL))throw new RuntimeException($label.' must be a valid email address.');
     set_path($content,$path,$value);
@@ -68,7 +72,66 @@ $inquiries=[];$inquiry=null;if($section==='inquiries'){$inquiries=db()->query('S
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?=e($sections[$section]['label'])?> · Hasset CMS</title><link rel="stylesheet" href="/admin/assets/admin.css"></head><body><div class="cms-shell"><aside class="cms-sidebar"><div class="sidebar-brand"><strong>HM.</strong><span>Private<br>content studio</span></div><nav class="cms-nav"><?php foreach($sections as $key=>$item):?><a class="<?=$key===$section?'active':''?>" href="/admin/?section=<?=e($key)?>"><?=e($item['label'])?></a><?php endforeach;?></nav><form method="post" action="/admin/logout.php"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><button class="button" type="submit">Sign out</button></form></aside><main class="cms-main"><header class="cms-header"><div><button class="button secondary mobile-menu-button" data-menu type="button">Menu</button><h1><?=e($sections[$section]['label'])?></h1><p>Signed in as <?=e($admin['username'])?></p></div><span class="unsaved-badge">Unsaved changes</span></header><div class="cms-content"><?php if($flash):?><div class="notice notice--<?=e($flash['type'])?>"><?=e($flash['message'])?></div><?php endif;?><div class="section-intro"><div><h2><?=e($sections[$section]['label'])?></h2><p><?=e($sections[$section]['description'])?></p></div><a class="button secondary" href="/" target="_blank">View website ↗</a></div>
 
-<?php if($fields):?><form method="post" enctype="multipart/form-data" data-editor-form><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><input type="hidden" name="action" value="save_content"><input type="hidden" name="section" value="<?=e($section)?>"><div class="panel field-grid"><?php foreach($fields as [$path,$label,$type,$help,$required]):$value=get_path($content,$path,$type==='boolean'?false:'');$wide=in_array($type,['textarea','list','image'],true);?><div class="field <?=$wide?'field--wide':''?>"><label><?=e($label)?><?=$required?' *':''?></label><small><?=e($help)?></small><?php if($type==='textarea'||$type==='list'):?><textarea name="fields[<?=e($path)?>]" <?=$required?'required':''?>><?=e($type==='list'?implode("\n",is_array($value)?$value:[]):$value)?></textarea><?php elseif($type==='boolean'):?><label class="check"><input type="checkbox" name="booleans[<?=e($path)?>]" value="1" <?=$value?'checked':''?>> Enabled</label><?php elseif($type==='image'):?><div class="image-field"><?php if($value):?><button class="thumb" type="button" data-preview="<?=e($value)?>" data-caption="<?=e($label)?>"><img src="<?=e($value)?>" alt=""></button><?php endif;?><input type="file" name="uploads[<?=e(str_replace('.','__',$path))?>]" accept="image/jpeg,image/png,image/webp"></div><?php else:?><input name="fields[<?=e($path)?>]" type="<?=$type==='email'?'email':'text'?>" value="<?=e($value)?>" <?=$required?'required':''?>><?php endif;?></div><?php endforeach;?></div><button class="primary sticky-save" type="submit">Save changes</button></form>
+<link rel="stylesheet" href="/admin/assets/repeater.css">
+<?php if($fields):?>
+<form method="post" enctype="multipart/form-data" data-editor-form>
+ <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
+ <input type="hidden" name="action" value="save_content">
+ <input type="hidden" name="section" value="<?=e($section)?>">
+ <div class="panel field-grid">
+ <?php foreach($fields as [$path,$label,$type,$help,$required]):
+  $value=get_path($content,$path,$type==='boolean'?false:'');
+  $wide=in_array($type,['textarea','list','image','repeater'],true);
+ ?>
+  <div class="field <?=$wide?'field--wide':''?>">
+   <label><?=e($label)?><?=$required?' *':''?></label>
+   <small><?=e($help)?></small>
+   <?php if($type==='textarea'||$type==='list'):?>
+    <textarea name="fields[<?=e($path)?>]" <?=$required?'required':''?>><?=e($type==='list'?implode("\n",is_array($value)?$value:[]):$value)?></textarea>
+   <?php elseif($type==='repeater'):
+    $repeaterKey=str_replace('.','__',$path);
+   ?>
+    <div class="repeater" data-repeater>
+     <div class="repeater__items" data-repeater-items>
+      <?php foreach(is_array($value)?$value:[] as $item):?>
+       <div class="repeater__item" data-repeater-item>
+        <span class="repeater__handle" aria-hidden="true">⋮⋮</span>
+        <input name="repeaters[<?=e($repeaterKey)?>][label][]" value="<?=e($item['label']??'')?>" placeholder="Label, e.g. Height" required>
+        <input name="repeaters[<?=e($repeaterKey)?>][value][]" value="<?=e($item['value']??'')?>" placeholder="Value, e.g. 175 cm" required>
+        <div class="repeater__actions">
+         <button class="button secondary" type="button" data-move-up aria-label="Move detail up">↑</button>
+         <button class="button secondary" type="button" data-move-down aria-label="Move detail down">↓</button>
+         <button class="button danger" type="button" data-remove-item>Remove</button>
+        </div>
+       </div>
+      <?php endforeach;?>
+     </div>
+     <button class="button secondary" type="button" data-add-item>+ Add detail</button>
+     <template data-repeater-template>
+      <div class="repeater__item" data-repeater-item>
+       <span class="repeater__handle" aria-hidden="true">⋮⋮</span>
+       <input name="repeaters[<?=e($repeaterKey)?>][label][]" placeholder="Label, e.g. Height" required>
+       <input name="repeaters[<?=e($repeaterKey)?>][value][]" placeholder="Value, e.g. 175 cm" required>
+       <div class="repeater__actions">
+        <button class="button secondary" type="button" data-move-up aria-label="Move detail up">↑</button>
+        <button class="button secondary" type="button" data-move-down aria-label="Move detail down">↓</button>
+        <button class="button danger" type="button" data-remove-item>Remove</button>
+       </div>
+      </div>
+     </template>
+    </div>
+   <?php elseif($type==='boolean'):?>
+    <label class="check"><input type="checkbox" name="booleans[<?=e($path)?>]" value="1" <?=$value?'checked':''?>> Enabled</label>
+   <?php elseif($type==='image'):?>
+    <div class="image-field"><?php if($value):?><button class="thumb" type="button" data-preview="<?=e($value)?>" data-caption="<?=e($label)?>"><img src="<?=e($value)?>" alt=""></button><?php endif;?><input type="file" name="uploads[<?=e(str_replace('.','__',$path))?>]" accept="image/jpeg,image/png,image/webp"></div>
+   <?php else:?>
+    <input name="fields[<?=e($path)?>]" type="<?=$type==='email'?'email':'text'?>" value="<?=e($value)?>" <?=$required?'required':''?>>
+   <?php endif;?>
+  </div>
+ <?php endforeach;?>
+ </div>
+ <button class="primary sticky-save" type="submit">Save changes</button>
+</form>
 <?php elseif($section==='social'):?><form method="post" data-editor-form><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><input type="hidden" name="action" value="save_social"><div class="panel field-grid"><?php foreach($content['socialLinks'] as $i=>$social):?><div class="field field--wide"><label><?=e($social['label'])?></label><input name="social_url[<?=$i?>]" value="<?=e($social['url'])?>" placeholder="https://"><label class="check"><input type="checkbox" name="social_visible[<?=$i?>]" <?=$social['visible']?'checked':''?>> Visible publicly</label></div><?php endforeach;?></div><button class="primary sticky-save" type="submit">Save social links</button></form>
 <?php elseif($section==='portfolio'):?><?php include __DIR__.'/portfolio-view.php';?>
 <?php elseif($section==='inquiries'):?><?php include __DIR__.'/inquiries-view.php';?>
