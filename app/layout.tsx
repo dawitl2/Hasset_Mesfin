@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContentProvider } from "./components/ContentProvider";
 import { siteContent, portfolioItems } from "./data/site";
 import { siteUrl } from "./data/seo";
 import "./globals.css";
@@ -53,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        {children}
+        <ContentProvider>{children}</ContentProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }} />
       </body>
     </html>

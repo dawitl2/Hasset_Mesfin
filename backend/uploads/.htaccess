@@ -1,0 +1,9 @@
+Options -Indexes
+RemoveHandler .php .php3 .php4 .php5 .phtml .phar .cgi .pl .py .sh
+RemoveType .php .php3 .php4 .php5 .phtml .phar
+<FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|py|sh)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>

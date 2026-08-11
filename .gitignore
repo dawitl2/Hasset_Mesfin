@@ -40,3 +40,11 @@ yarn-error.log*
 /.wrangler/
 /outputs/
 /work/
+/deployment-config.json
+/dist/deployment-secrets.txt
+/dist/out.zip
+/dist/out.zip.sha256
+/dist/package/
+/backend/_private/config.php
+/backend/logs/*
+!/backend/logs/.htaccess

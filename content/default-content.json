@@ -1,0 +1,243 @@
+{
+  "brand": {
+    "name": "Hasset Mesfin",
+    "monogram": "HM.",
+    "role": "Model & Actor",
+    "location": "Addis Ababa, Ethiopia"
+  },
+  "navigation": [
+    { "href": "/", "label": "Home", "visible": true },
+    { "href": "/about/", "label": "About", "visible": true },
+    { "href": "/portfolio/", "label": "Portfolio", "visible": true },
+    { "href": "/contact/", "label": "Contact", "visible": true }
+  ],
+  "socialLinks": [
+    { "label": "Instagram", "url": "https://www.instagram.com/hassetmesfin/", "visible": true },
+    { "label": "TikTok", "url": "", "visible": false },
+    { "label": "WhatsApp", "url": "", "visible": false },
+    { "label": "Email", "url": "", "visible": false }
+  ],
+  "home": {
+    "heroEyebrow": ["Ethiopian.", "Global.", "Unapologetic."],
+    "heroHeadline": "Hasset\nMesfin",
+    "heroRole": "Model & Actor",
+    "heroCopy": "A storyteller in motion. Bringing depth, presence, and authenticity to every frame.",
+    "heroBackground": "/images/hero_background_image.webp",
+    "heroBackgroundAlt": "",
+    "heroPerson": "/images/hero_person_image_nobackground.webp",
+    "heroPersonAlt": "Hasset Mesfin seated in a black leather jacket",
+    "primaryButtonLabel": "View portfolio",
+    "primaryButtonUrl": "/portfolio/",
+    "secondaryButtonLabel": "Get in touch",
+    "secondaryButtonUrl": "/contact/",
+    "aboutEyebrow": "Meet Hasset",
+    "aboutHeading": "Born to express.",
+    "aboutLead": "I'm a passionate actress and model who believes the strongest images begin with a real feeling.",
+    "aboutCopy": "Dance and music keep me connected to movement; communication, organization, and leadership help me bring clarity and care to every collaboration. I'm curious, fast to learn, and always ready to grow into the next story.",
+    "aboutImage": "/images/about_me_imeg.webp",
+    "aboutImageAlt": "Hasset in a white and gold Ethiopian dress in a garden",
+    "portfolioEyebrow": "Selected work",
+    "portfolioHeading": "A study in presence.",
+    "portfolioIntro": "Fashion, beauty, and movement—each frame is a chance to find a new language.",
+    "actingEyebrow": "Acting & performance",
+    "actingHeading": "Every role begins with listening.",
+    "actingLead": "Hasset is drawn to performance that feels lived-in, emotionally specific, and open to discovery.",
+    "actingCopy": "Her interests span screen, stage, movement, and music-led storytelling. Verified credits and reel material will be added as they become available.",
+    "actingImage": "/images/photo_shoot3-1.webp",
+    "actingImageAlt": "Cinematic close portrait of Hasset in striped window light",
+    "editorialImage": "/images/photo_shoot4-1.webp",
+    "editorialImageAlt": "Hasset in an ornate white bridal gown lit by the setting sun",
+    "editorialQuote": "I want to create work that feels honest—and leaves something behind.",
+    "bookingEyebrow": "Available for select projects",
+    "bookingHeading": "Have a story in mind? Let's bring it to life.",
+    "bookingCopy": "Acting opportunities · Modeling bookings · Editorial collaborations · Brand campaigns · Casting inquiries",
+    "bookingButtonLabel": "Start a conversation",
+    "bookingButtonUrl": "/contact/"
+  },
+  "about": {
+    "heroEyebrow": "Behind the image",
+    "heroHeading": "About Hasset.",
+    "heroCopy": "Actress. Model. Creative. Always becoming.",
+    "heroImage": "/images/photo_shoot3-2.webp",
+    "heroImageAlt": "Hasset in a black dress with dramatic light",
+    "storyEyebrow": "Her story",
+    "storyHeading": "Curiosity in her spirit. Purpose in her presence.",
+    "biography": [
+      "Hasset Mesfin is an Addis Ababa–based actress, model, and creative with an instinct for expressive, image-led storytelling. Her work moves between fashion, beauty, performance, and the quiet details that make a frame feel honest.",
+      "Beyond the camera, she finds energy in dance and music. Communication, organization, and leadership shape the way she collaborates: with curiosity, discipline, and an openness to learning quickly."
+    ],
+    "storyImage": "/images/about_me_imeg.webp",
+    "storyImageAlt": "Hasset wearing a white and gold Ethiopian dress outdoors",
+    "quote": "I'm passionate about becoming better, learning fast, and showing up fully for the work and the people around me.",
+    "journeyHeading": "Education & early journey",
+    "journeyCopy": "Details about education, early training, and formative creative experiences can be added here when they are ready to be published.",
+    "journeyImage": "/images/photo_shoot1-2.webp",
+    "journeyImageAlt": "Hasset Mesfin during an early commercial modeling project",
+    "pillars": [
+      { "title": "Performance", "copy": "Characters, emotion, and the small human details that turn a moment into a story." },
+      { "title": "Movement", "copy": "Dance, rhythm, and music as a way of thinking, feeling, and communicating." },
+      { "title": "Collaboration", "copy": "Clear communication, thoughtful organization, and leadership grounded in respect." },
+      { "title": "Growth", "copy": "A fast learner with the curiosity to explore new disciplines, forms, and creative worlds." }
+    ],
+    "directionHeading": "Building a body of work with range and truth.",
+    "directionCopy": "Hasset is interested in acting roles, editorial fashion, commercial modeling, and thoughtful brand work—especially projects with a clear point of view and room for genuine creative exchange.",
+    "directionCopySecondary": "She brings presence in front of the camera and intention behind the scenes, approaching every opportunity as both a responsibility and a chance to learn."
+  },
+  "portfolio": {
+    "eyebrow": "Selected work · Addis Ababa, Ethiopia",
+    "heading": "Portfolio.",
+    "intro": "Open a collection to read the story and move through its complete image sequence.",
+    "modelingIntroduction": "Fashion, commercial, runway, editorial, and bridal modeling stories.",
+    "outroEyebrow": "Your story could be next",
+    "outroHeading": "Ready to create something memorable?",
+    "outroButtonLabel": "Book Hasset"
+  },
+  "acting": {
+    "introduction": "Hasset is developing a performance portfolio across screen, stage, movement, and music-led storytelling.",
+    "creditsHeading": "Selected acting credits",
+    "credits": [],
+    "stillImage": "/images/photo_shoot3-1.webp",
+    "stillImageAlt": "Cinematic acting portrait of Hasset Mesfin in striped window light",
+    "showreelUrl": "",
+    "showreelLabel": "Showreel in preparation",
+    "relatedCopy": "Verified credits, production details, and reel material will be added only when supplied and approved."
+  },
+  "contact": {
+    "heroEyebrow": "Bookings & inquiries",
+    "heroHeading": "Let's make something.",
+    "heroCopy": "For acting roles, modeling bookings, campaigns, editorials, casting, and considered creative collaborations.",
+    "heroImage": "/images/photo_shoot2-1.webp",
+    "heroImageAlt": "Portrait of Ethiopian model Hasset Mesfin in an embellished black fashion look",
+    "formEyebrow": "Tell me about the project",
+    "formHeading": "Start a conversation.",
+    "formCopy": "Share as much context as you can. Dates, location, creative direction, usage, and budget help make the first response useful.",
+    "responseNote": "Inquiries are reviewed personally. Please allow a little time for a thoughtful reply.",
+    "bookingEmail": "",
+    "whatsAppNumber": "",
+    "recipientName": "Hasset Mesfin"
+  },
+  "footer": {
+    "tagline": "Presence with purpose. Stories with soul.",
+    "ctaLabel": "Let's create something",
+    "ctaText": "Start a conversation",
+    "copyright": "Hasset Mesfin. All rights reserved.",
+    "developerName": "Dawit Enku",
+    "developerUrl": "https://dawit.et/"
+  },
+  "seo": {
+    "homeTitle": "Hasset Mesfin — Ethiopian Actress & Model",
+    "homeDescription": "Official portfolio of Hasset Mesfin, an Ethiopian actress, fashion model, and creative based in Addis Ababa, Ethiopia.",
+    "aboutTitle": "About — Hasset Mesfin",
+    "aboutDescription": "Meet Ethiopian actress, model, and creative Hasset Mesfin.",
+    "portfolioTitle": "Portfolio Collections — Hasset Mesfin",
+    "portfolioDescription": "Explore modeling, runway, editorial, campaign, and bridal photo shoot collections by Ethiopian actress and model Hasset Mesfin.",
+    "contactTitle": "Bookings — Hasset Mesfin",
+    "contactDescription": "Contact Hasset Mesfin for acting, modeling, casting, and creative collaborations.",
+    "openGraphImage": "/og.webp",
+    "keywords": "Hasset Mesfin, Ethiopian actress, Ethiopian model, Addis Ababa model, modeling portfolio Ethiopia"
+  },
+  "settings": {
+    "contactFormEnabled": true,
+    "contactRecipient": "",
+    "maxUploadBytes": 8388608,
+    "maxImageWidth": 6000,
+    "maxImageHeight": 6000
+  },
+  "collections": [
+    {
+      "id": 1,
+      "slug": "surafi-leather-campaign",
+      "number": "01",
+      "title": "Leather in Motion",
+      "subtitle": "Leather bag model advertisement",
+      "partner": "Surafi Pictures",
+      "partnerUrl": "https://www.instagram.com/surafi_pictures/",
+      "category": "Campaign",
+      "kind": "modeling",
+      "date": "Selected work",
+      "description": "A commercial story built around contemporary leather pieces, clean silhouettes, and confident styling. The frames move from full looks to close product detail while keeping Hasset's presence at the center.",
+      "cover": "/images/photo_shoot1-1.webp",
+      "coverAlt": "Ethiopian model Hasset Mesfin presenting two leather bags in a black leather jacket",
+      "position": "50% 30%",
+      "published": true,
+      "featured": true,
+      "showreelUrl": "",
+      "items": [
+        { "id": 1, "src": "/images/photo_shoot1-1.webp", "alt": "Ethiopian model Hasset Mesfin presenting two leather bags in a black leather jacket", "title": "Leather in Motion", "caption": "Leather in Motion", "client": "Surafi Pictures", "category": "Campaign", "year": "Selected work", "position": "50% 35%", "featured": true },
+        { "id": 2, "src": "/images/photo_shoot1-2.webp", "alt": "Hasset Mesfin seated beside a patterned leather tote for a commercial model shoot", "title": "Structured Lines", "caption": "Structured Lines", "client": "Surafi Pictures", "category": "Campaign", "year": "Selected work", "position": "50% 50%", "featured": false },
+        { "id": 3, "src": "/images/photo_shoot1-3.webp", "alt": "Detail from Hasset Mesfin's leather bag advertising shoot", "title": "The Carry", "caption": "The Carry", "client": "Surafi Pictures", "category": "Campaign", "year": "Selected work", "position": "50% 50%", "featured": false }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "miss-wubit-ethiopia",
+      "number": "02",
+      "title": "Runway Presence",
+      "subtitle": "Miss Wubit Ethiopia",
+      "partner": "Miss Wubit Ethiopia",
+      "partnerUrl": "https://www.instagram.com/misswubitethiopia/",
+      "category": "Runway",
+      "kind": "modeling",
+      "date": "Selected work",
+      "description": "A live runway moment shaped by poise, movement, and the energy of a fashion stage. The sequence follows Hasset from composed portraiture into a confident walk under the lights.",
+      "cover": "/images/photo_shoot2-3.webp",
+      "coverAlt": "Hasset Mesfin walking confidently at Miss Wubit Ethiopia",
+      "position": "50% 24%",
+      "published": true,
+      "featured": true,
+      "showreelUrl": "",
+      "items": [
+        { "id": 4, "src": "/images/photo_shoot2-1.webp", "alt": "Ethiopian model Hasset Mesfin in a crystal-embellished black runway dress", "title": "Poise", "caption": "Poise", "client": "Miss Wubit Ethiopia", "category": "Runway", "year": "Selected work", "position": "50% 50%", "featured": false },
+        { "id": 5, "src": "/images/photo_shoot2-2.webp", "alt": "Hasset Mesfin posing on the Miss Wubit Ethiopia runway", "title": "Runway Presence", "caption": "Runway Presence", "client": "Miss Wubit Ethiopia", "category": "Runway", "year": "Selected work", "position": "50% 50%", "featured": false },
+        { "id": 6, "src": "/images/photo_shoot2-3.webp", "alt": "Hasset Mesfin walking confidently at Miss Wubit Ethiopia", "title": "In Her Element", "caption": "In Her Element", "client": "Miss Wubit Ethiopia", "category": "Runway", "year": "Selected work", "position": "50% 25%", "featured": true }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "surafi-editorial",
+      "number": "03",
+      "title": "Between Light",
+      "subtitle": "Editorial model study",
+      "partner": "Surafi Pictures",
+      "partnerUrl": "https://www.instagram.com/surafi_pictures/",
+      "category": "Editorial",
+      "kind": "modeling",
+      "date": "Selected work",
+      "description": "A quiet editorial study in directional window light, deep contrast, and restrained expression. Each frame explores how posture, gaze, and shadow can shift the emotional temperature of a portrait.",
+      "cover": "/images/photo_shoot3-1.webp",
+      "coverAlt": "Close editorial portrait of Ethiopian model Hasset Mesfin patterned with window light",
+      "position": "50% 50%",
+      "published": true,
+      "featured": true,
+      "showreelUrl": "",
+      "items": [
+        { "id": 7, "src": "/images/photo_shoot3-1.webp", "alt": "Close editorial portrait of Ethiopian model Hasset Mesfin patterned with window light", "title": "Between Light", "caption": "Between Light", "client": "Surafi Pictures", "category": "Editorial", "year": "Selected work", "position": "50% 50%", "featured": true },
+        { "id": 8, "src": "/images/photo_shoot3-2.webp", "alt": "Hasset Mesfin in a black dress with cinematic window light", "title": "Quiet Power", "caption": "Quiet Power", "client": "Surafi Pictures", "category": "Editorial", "year": "Selected work", "position": "50% 50%", "featured": false },
+        { "id": 9, "src": "/images/photo_shoot3-3.webp", "alt": "Hasset Mesfin seated in a black dress in warm editorial light", "title": "Stillness", "caption": "Stillness", "client": "Surafi Pictures", "category": "Editorial", "year": "Selected work", "position": "50% 25%", "featured": false }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "novas-bridal",
+      "number": "04",
+      "title": "Soft Radiance",
+      "subtitle": "Bridal model story",
+      "partner": "Novas Bridal",
+      "partnerUrl": "https://www.instagram.com/novas_bridal/",
+      "category": "Bridal",
+      "kind": "modeling",
+      "date": "Selected work",
+      "description": "An elegant bridal story pairing ornate embellishment with warm, sculptural light. The mood is poised and modern, allowing the gown's detail and Hasset's calm expression to lead the frame.",
+      "cover": "/images/photo_shoot4-1.webp",
+      "coverAlt": "Ethiopian bridal model Hasset Mesfin wearing an ornate white gown in golden light",
+      "position": "50% 32%",
+      "published": true,
+      "featured": false,
+      "showreelUrl": "",
+      "items": [
+        { "id": 10, "src": "/images/photo_shoot4-1.webp", "alt": "Ethiopian bridal model Hasset Mesfin wearing an ornate white gown in golden light", "title": "Golden Vow", "caption": "Golden Vow", "client": "Novas Bridal", "category": "Bridal", "year": "Selected work", "position": "50% 35%", "featured": true },
+        { "id": 11, "src": "/images/photo_shoot4-2.webp", "alt": "Bridal portrait of Hasset Mesfin in an embellished white gown and tiara", "title": "Soft Radiance", "caption": "Soft Radiance", "client": "Novas Bridal", "category": "Bridal", "year": "Selected work", "position": "50% 50%", "featured": false }
+      ]
+    }
+  ]
+}

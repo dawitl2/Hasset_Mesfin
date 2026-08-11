@@ -184,6 +184,9 @@ img { user-select: none; }
 .acting__copy > p:not(.eyebrow) { color: #625a52; font-size: 15px; line-height: 1.8; }
 .acting__copy .lead { color: var(--ink); margin: 42px 0 22px; }
 .acting__copy .text-link { margin-top: 22px; }
+.acting__credits { margin-top: 24px; color: var(--ink); }
+.acting__credits > strong { display: block; margin-bottom: 9px; font-family: var(--font-serif); font-size: 20px; font-weight: 400; }
+.acting__credits ul { margin: 0; padding-left: 18px; color: #625a52; line-height: 1.8; }
 .acting__visual { position: relative; min-height: 760px; }
 .acting__visual > img { object-fit: cover; }
 .acting__visual::before { position: absolute; z-index: 2; inset: 25px; border: 1px solid rgba(223,189,116,.4); content: ""; pointer-events: none; }
@@ -268,6 +271,10 @@ img { user-select: none; }
 .direction__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 10vw; align-items: end; }
 .direction__grid > div:last-child > p { color: #5e5650; font-size: 15px; line-height: 1.85; }
 .direction__grid .text-link { margin-top: 20px; }
+.journey-grid { display: grid; grid-template-columns: .82fr 1fr; gap: 8vw; align-items: center; }
+.journey-grid__image { position: relative; min-height: 620px; overflow: hidden; }
+.journey-grid__image img { object-fit: cover; }
+.journey-grid > div:last-child > p:not(.eyebrow) { color: rgba(248,242,232,.65); font-size: 15px; line-height: 1.85; }
 .social-callout { padding: 70px 0; background: var(--gold); }
 .social-callout .shell { display: flex; justify-content: space-between; align-items: center; }
 .social-callout p { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
@@ -306,6 +313,7 @@ img { user-select: none; }
 .response-note span { color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .response-note p { color: #777069; font-size: 12px; line-height: 1.7; }
 .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 28px; }
+.inquiry-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 .field { position: relative; display: flex; flex-direction: column; gap: 10px; }
 .field--full { grid-column: 1 / -1; }
 .field label { color: #716860; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
@@ -363,7 +371,7 @@ img { user-select: none; }
   .hero__person { top: 92px; right: 50%; bottom: auto; width: min(95vw, 590px); max-width: none; height: auto; transform: translateX(50%); animation: none; }
   .hero__buttons { position: absolute; right: 24px; bottom: 28px; left: 24px; display: flex; max-width: 540px; gap: 12px; }
   .hero__buttons .button { flex: 1; }
-  .about-preview__grid, .acting__grid, .about-story__body, .direction__grid, .contact-form-grid { grid-template-columns: 1fr; }
+  .about-preview__grid, .acting__grid, .about-story__body, .direction__grid, .journey-grid, .contact-form-grid { grid-template-columns: 1fr; }
   .about-preview__grid { gap: 80px; }
   .about-preview__portrait { width: 80%; }
   .image-frame { height: 720px; }
@@ -393,6 +401,8 @@ img { user-select: none; }
   .pillars::-webkit-scrollbar { display: none; }
   .pillars article { flex: 0 0 min(76vw, 430px); scroll-snap-align: start; }
   .direction__grid { gap: 60px; }
+  .journey-grid { gap: 50px; }
+  .journey-grid__image { min-height: 620px; }
   .shoot-hero { min-height: 850px; }
   .shoot-hero__image { inset: 0; width: 100%; }
   .shoot-hero__shade { background: linear-gradient(180deg, rgba(8,7,6,.18), rgba(8,7,6,.2) 42%, #090807 95%); }
@@ -435,6 +445,7 @@ img { user-select: none; }
   .portfolio-card:nth-child(even), .portfolio-grid--compact .portfolio-card:nth-child(n+4) { margin-top: 0; transform: none; }
   .portfolio-card__info b { font-size: 22px; }
   .acting__visual { min-height: 560px; }
+  .journey-grid__image { min-height: 480px; }
   .reel-card { right: 14px; bottom: 18px; min-width: 260px; }
   .editorial-break { height: 760px; min-height: 0; }
   .editorial-break > img { object-position: 54% center; }

@@ -1,0 +1,7 @@
+{
+  "database": { "host": "localhost", "port": 3306, "name": "CHANGE_ME_DATABASE", "username": "CHANGE_ME_DATABASE_USER", "password": "CHANGE_ME_DATABASE_PASSWORD" },
+  "admin": { "username": "CHANGE_ME_ADMIN_USERNAME", "password": "CHANGE_ME_STRONG_ADMIN_PASSWORD" },
+  "publicSiteUrl": "https://example.com",
+  "bookingRecipientEmail": "bookings@example.com",
+  "smtp": { "enabled": false, "host": "", "port": 587, "encryption": "tls", "username": "", "password": "", "fromEmail": "", "fromName": "Hasset Mesfin Website" }
+}

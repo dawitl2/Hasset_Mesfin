@@ -1,0 +1,28 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:_private|logs|content|scripts|tests)(?:/|$) - [F,L,NC]
+  RewriteRule ^uploads/.*\.(?:php[0-9]?|phtml|phar|cgi|pl|py|sh)$ - [F,L,NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^portfolio/([^/]+)/?$ portfolio/project/index.html?slug=$1 [L,QSA]
+</IfModule>
+
+<FilesMatch "(?:^\.|\.sql$|\.log$|\.json$|\.ini$|\.env$|\.bak$|\.dist$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header set Cache-Control "no-store" "expr=%{REQUEST_URI} =~ m#^/(admin|install|api)/#"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
