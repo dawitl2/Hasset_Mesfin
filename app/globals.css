@@ -432,8 +432,8 @@ img { user-select: none; }
   .hero::after { z-index: 1; background: linear-gradient(180deg, rgba(5,4,4,.1) 0%, rgba(5,4,4,.02) 43%, rgba(5,4,4,.35) 57%, #080706 72%, #080706 100%); }
   .hero__grain { z-index: 2; }
   .hero__eyebrow { z-index: 5; top: 125px; left: 20px; width: 160px; font-size: 10px; line-height: 2.1; }
-  .hero h1 { z-index: 6; top: 360px; left: 18px; font-size: min(25.5vw, 104px); line-height: .82; }
-  .hero__rule { z-index: 6; top: 96px; left: 20px; width: 108px; }
+  .hero h1 { z-index: 6; top: 660px; left: 18px; font-size: min(25.5vw, 104px); line-height: .82; }
+  .hero__rule { z-index: 6; top: 630px; left: 20px; width: 108px; }
   .hero h2 { z-index: 6; top: 858px; left: 20px; width: calc(100vw - 40px); margin: 0; padding: 0 0 4px 24px; border-left: 1px solid var(--gold); font-size: 27px; }
   .hero__intro { z-index: 6; top: 902px; left: 20px; width: calc(100vw - 40px); min-height: 88px; padding: 8px 8px 0 24px; border-left: 1px solid var(--gold); font-size: 13px; line-height: 1.7; }
   .hero__person { z-index: 4; top: 104px; width: min(100vw, 460px); filter: drop-shadow(0 24px 32px rgba(0,0,0,.36)); }
