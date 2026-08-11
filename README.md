@@ -1,36 +1,32 @@
-# Hasset Mesfin Portfolio
+# Hasset_Mesfin
 
-Production-ready, static-exported personal portfolio for Ethiopian actress and model Hasset Mesfin. The portfolio is organized as editable photo-shoot collections rather than a flat image feed.
+Hasset_Mesfin is a personal-brand website created as a freelance project for an Ethiopian creative storyteller. It gives her a thoughtful space to share her art, travels, cultural experiences, personal journey, and creative work.
 
-## Local development
+The design brings together strong photography, warm editorial styling, and a clear personal voice. Every page was shaped to feel expressive, modern, and closely connected to Ethiopia.
 
-Requirements: Node.js 22.13 or later.
+## Visit the Website
 
-```bash
-npm install
-npm run dev
-```
+[Explore Hasset_Mesfin](https://hasset-mesfin.vercel.app/)
 
-## Quality checks and static export
+## About the Project
 
-```bash
-npm run lint
-npm run build
-```
+The website introduces Hasset_Mesfin, shares the story behind her creative path, documents meaningful places she visits, and makes it easy for brands and creative partners to connect with her.
 
-The deployable static site is generated in `out/`. Upload the contents of that folder to a standard static web root. No permanent Node.js server is required.
+It also includes a private content dashboard so the website can continue growing with new stories, destinations, photographs, and collaborations.
 
-## Content management handoff
+## Tools Used
 
-Editable portfolio content currently lives in `app/data/site.ts`. A future PHP/MySQL dashboard can control:
+- **Next.js** — used to create a fast, smooth, and responsive public website.
+- **PHP** — used to power the private content dashboard.
+- **MySQL** — used to securely store website content and administrator information.
+- **CSS** — used to create the visual identity, editorial layouts, animations, and mobile experience.
+- **Plesk and Ethio telecom hosting** — used to publish and manage the live Ethiopian domain.
 
-- profile name, monogram, role, location, biography, and creative focus;
-- navigation, calls to action, social links, and booking endpoint;
-- portfolio image uploads, ordering, titles, captions, collaborators, categories, alt text, and visibility;
-- shoot collection covers, descriptions, collaborator links, image sequences, and featured-home visibility;
-- acting copy, verified credits, reel URL, and availability;
-- Instagram, TikTok, WhatsApp, and email contact URLs;
-- contact form choices, consent text, and inquiry routing;
-- SEO title, description, canonical domain, and social preview metadata.
+## Project Focus
 
-Original supplied images are preserved in `source-assets/`. Web-ready versions are in `public/images/`.
+- Personal branding
+- Ethiopian culture and travel
+- Visual storytelling
+- Photography galleries
+- Mobile-friendly design
+- Creative collaboration
